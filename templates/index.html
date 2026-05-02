@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Diary</title>
+</head>
+
+<body>
+
+    <header class="header">
+        <img src="{{ url_for('static', filename='img/logo.svg') }}" width="30">
+
+        <ul class="main-list">
+            <li>
+                <img src="{{ url_for('static', filename='img/login.svg') }}" width="20">
+            </li>
+        </ul>
+    </header>
+
+    <h1 class="main__title">My entries</h1>
+
+    <ul class="cards-list">
+
+        {% for el in cards %}
+        <li class="card">
+            <a class="card__link" href="/card/{{el.id}}">
+                <img class="card__img" src="{{ url_for('static', filename='img/post_icon.png') }}">
+                <div class="card__text">
+                    <h2 class="card__title">{{el.title}}</h2>
+                    <p>{{el.subtitle}}</p>
+                </div>
+            </a>
+        </li>
+        {% endfor %}
+
+        <li class="card">
+            <a class="creat__link" href="/create">
+                <img src="{{ url_for('static', filename='img/plus.svg') }}">
+            </a>
+        </li>
+
+    </ul>
+
+</body>
+
+</html>
